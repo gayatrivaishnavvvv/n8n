@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n8n AI Agent Automation — Interactive Assignment</title>
+  <meta name="description" content="Build a real AI support triage agent in n8n. Learn how webhooks, JSON, APIs, and automation workflows connect to power real-world applications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon">⚡</span>
+    <span class="logo-text">n8n<span class="logo-accent">Automation</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#overview" class="nav-link">Overview</a></li>
+    <li><a href="#why"      class="nav-link">Why n8n</a></li>
+    <li><a href="#json"     class="nav-link">JSON &amp; Nodes</a></li>
+    <li><a href="#webhook"  class="nav-link">Webhooks</a></li>
+    <li><a href="#build"    class="nav-link">Build</a></li>
+    <li><a href="#exercise" class="nav-link">Exercise</a></li>
+    <li><a href="#submit"   class="nav-link">Submit</a></li>
+  </ul>
+  <div class="nav-badge">Assignment v2.0</div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────── -->
+<header class="hero" id="top">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🚀 Hands-On Automation Assignment</div>
+    <h1 class="hero-title">
+      Build a Lean<br/>
+      <span class="gradient-text">AI Agent</span><br/>
+      with n8n
+    </h1>
+    <p class="hero-subtitle">
+      Design and document a real-world workflow: receive a webhook, process JSON,
+      call an AI API, and route the result to email, Slack, or a database.
+    </p>
+    <div class="hero-typewriter" id="heroTypewriter"></div>
+    <div class="hero-cta">
+      <a href="#overview" class="btn btn-primary">Start Learning →</a>
+      <a href="#build"    class="btn btn-ghost">Jump to Build</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">7</span><span class="stat-label">Modules</span></div>
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">Live Demos</span></div>
+      <div class="stat"><span class="stat-num">1</span><span class="stat-label">Real Agent</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="workflow-anim" id="workflowAnim"></div>
+  </div>
+</header>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ─── MODULE 1: OVERVIEW ──────────────────────────────── -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="section-tag">Module 1</div>
+    <h2 class="section-title">What Is n8n &amp; Why Does It Matter?</h2>
+    <p class="section-desc">
+      n8n is an open-source, node-based workflow automation platform. It lets you visually
+      connect services, trigger actions via events, and embed AI into business processes
+      — without writing infrastructure code.
+    </p>
+
+    <div class="concept-cards">
+      <div class="concept-card">
+        <div class="concept-icon">🔗</div>
+        <h3>Node-Based</h3>
+        <p>Each step in your workflow is a node. Nodes connect via wires that carry JSON data from one to the next.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">📡</div>
+        <h3>Event-Driven</h3>
+        <p>Workflows start from triggers — webhooks, schedules, email, Slack messages, or database changes.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🤖</div>
+        <h3>AI-Ready</h3>
+        <p>Built-in nodes for OpenAI, Claude, and Gemini. Chain LLM calls into intelligent automated pipelines.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🔓</div>
+        <h3>Open Source</h3>
+        <p>Self-host for free. Your data stays on your server. No vendor lock-in. 400+ built-in integrations.</p>
+      </div>
+    </div>
+
+    <div class="n8n-anatomy">
+      <h3 class="diagram-title">Anatomy of an n8n Workflow</h3>
+      <div class="anatomy-flow">
+        <div class="anatomy-node trigger-node">
+          <div class="anode-icon">📡</div>
+          <div class="anode-label">Trigger Node</div>
+          <div class="anode-sub">Webhook / Schedule / Email</div>
+        </div>
+        <div class="anatomy-arrow"><div class="arrow-line"></div><span class="json-badge">JSON</span></div>
+        <div class="anatomy-node process-node">
+          <div class="anode-icon">⚙️</div>
+          <div class="anode-label">Process Node</div>
+          <div class="anode-sub">Transform / Filter / Code</div>
+        </div>
+        <div class="anatomy-arrow"><div class="arrow-line"></div><span class="json-badge">JSON</span></div>
+        <div class="anatomy-node ai-node">
+          <div class="anode-icon">🤖</div>
+          <div class="anode-label">AI Node</div>
+          <div class="anode-sub">OpenAI / Claude / Gemini</div>
+        </div>
+        <div class="anatomy-arrow"><div class="arrow-line"></div><span class="json-badge">JSON</span></div>
+        <div class="anatomy-node output-node">
+          <div class="anode-icon">📤</div>
+          <div class="anode-label">Output Node</div>
+          <div class="anode-sub">Email / Slack / Database</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MODULE 2: WHY WORKFLOWS ──────────────────────────── -->
+<section class="section section-alt" id="why">
+  <div class="container">
+    <div class="section-tag">Module 2</div>
+    <h2 class="section-title">Why Workflows Matter for Automation</h2>
+    <p class="section-desc">
+      Manual processes break at scale. Workflows encode your business logic once and execute
+      it reliably, instantly, and 24/7 — with full audit trails.
+    </p>
+
+    <div class="why-grid">
+      <div class="why-card"><div class="why-num">01</div><div class="why-icon">⚡</div><h4>Speed at Scale</h4><p>A customer email that takes a human 5 minutes gets triaged, categorized, and responded to in under 2 seconds — for thousands of customers simultaneously.</p></div>
+      <div class="why-card"><div class="why-num">02</div><div class="why-icon">🔁</div><h4>Consistency</h4><p>Workflows never forget steps. Every execution follows the exact same logic — no human error, no missed CC, no skipped approval step.</p></div>
+      <div class="why-card"><div class="why-num">03</div><div class="why-icon">🧠</div><h4>AI Integration</h4><p>Chain LLM calls into business processes. Classify, summarize, generate, and decide — all embedded into the workflow with structured JSON handoffs.</p></div>
+      <div class="why-card"><div class="why-num">04</div><div class="why-icon">🔍</div><h4>Observability</h4><p>Every execution is logged. See exactly what JSON went in, what came out, which step failed, and replay any run for debugging.</p></div>
+      <div class="why-card"><div class="why-num">05</div><div class="why-icon">🔗</div><h4>Integration Glue</h4><p>n8n acts as connective tissue between siloed services — your CRM, helpdesk, AI API, Slack, database all speak through one workflow.</p></div>
+      <div class="why-card"><div class="why-num">06</div><div class="why-icon">💰</div><h4>Cost Efficiency</h4><p>Automating repetitive tasks frees engineers for high-value work. One n8n workflow can replace hundreds of person-hours per month.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MODULE 3: JSON & NODES ───────────────────────────── -->
+<section class="section" id="json">
+  <div class="container">
+    <div class="section-tag">Module 3</div>
+    <h2 class="section-title">How JSON Structures Data Between Nodes</h2>
+    <p class="section-desc">
+      In n8n, every node receives and outputs JSON. Understanding JSON flow is the key
+      to building reliable workflows — it is the universal language between all your nodes.
+    </p>
+
+    <div class="json-flow-demo">
+      <div class="json-stage">
+        <div class="jstage-header"><span class="jstage-icon">📡</span><span>Webhook Input</span></div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">webhook_body.json</span>
+          </div>
+          <pre class="code-content"><span class="code-brace">{</span>
+  <span class="code-key">"customer_id"</span>: <span class="code-str">"cust_8821"</span>,
+  <span class="code-key">"name"</span>:        <span class="code-str">"Sarah Chen"</span>,
+  <span class="code-key">"email"</span>:       <span class="code-str">"sarah@acme.co"</span>,
+  <span class="code-key">"message"</span>:     <span class="code-str">"My payment keeps failing. Very frustrated!"</span>,
+  <span class="code-key">"channel"</span>:     <span class="code-str">"web_chat"</span>,
+  <span class="code-key">"timestamp"</span>:   <span class="code-str">"2025-06-15T14:22:10Z"</span>
+<span class="code-brace">}</span></pre>
+        </div>
+      </div>
+
+      <div class="json-arrow">
+        <div class="jarrow-line"></div>
+        <div class="jarrow-label">AI Node classifies the message</div>
+      </div>
+
+      <div class="json-stage">
+        <div class="jstage-header"><span class="jstage-icon">🤖</span><span>AI Classification Output</span></div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">ai_output.json</span>
+          </div>
+          <pre class="code-content"><span class="code-brace">{</span>
+  <span class="code-key">"category"</span>:          <span class="code-str">"billing"</span>,
+  <span class="code-key">"priority"</span>:          <span class="code-str">"high"</span>,
+  <span class="code-key">"sentiment"</span>:         <span class="code-str">"frustrated"</span>,
+  <span class="code-key">"summary"</span>:           <span class="code-str">"Payment failure at checkout."</span>,
+  <span class="code-key">"suggested_action"</span>:  <span class="code-str">"Escalate to billing team immediately"</span>,
+  <span class="code-key">"auto_reply"</span>:        <span class="code-str">"Hi Sarah, we're on it! Our billing team will reach you within 30 min."</span>
+<span class="code-brace">}</span></pre>
+        </div>
+      </div>
+
+      <div class="json-arrow">
+        <div class="jarrow-line"></div>
+        <div class="jarrow-label">Switch node routes by priority</div>
+      </div>
+
+      <div class="json-stages-split">
+        <div class="json-stage split-stage">
+          <div class="jstage-header"><span class="jstage-icon">🔔</span><span>Slack Alert (High)</span></div>
+          <div class="code-block">
+            <pre class="code-content"><span class="code-brace">{</span>
+  <span class="code-key">"channel"</span>: <span class="code-str">"#billing-urgent"</span>,
+  <span class="code-key">"text"</span>: <span class="code-str">"🚨 HIGH: Sarah Chen — billing"</span>
+<span class="code-brace">}</span></pre>
+          </div>
+        </div>
+        <div class="json-stage split-stage">
+          <div class="jstage-header"><span class="jstage-icon">🗄️</span><span>Database Log</span></div>
+          <div class="code-block">
+            <pre class="code-content"><span class="code-brace">{</span>
+  <span class="code-key">"ticket_id"</span>: <span class="code-str">"TKT-9901"</span>,
+  <span class="code-key">"status"</span>:    <span class="code-str">"open"</span>,
+  <span class="code-key">"team"</span>:      <span class="code-str">"billing"</span>
+<span class="code-brace">}</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="node-types-grid">
+      <h3>Core n8n Node Types</h3>
+      <div class="ntypes">
+        <div class="ntype-card trigger"><div class="ntype-badge">Trigger</div><div class="ntype-icon">🎯</div><div class="ntype-name">Webhook</div><p>Receives HTTP POST/GET. Starts your workflow on demand or from external events.</p></div>
+        <div class="ntype-card transform"><div class="ntype-badge">Transform</div><div class="ntype-icon">🔄</div><div class="ntype-name">Set / Code</div><p>Maps, renames, or transforms JSON fields. Code node lets you write custom JS.</p></div>
+        <div class="ntype-card logic"><div class="ntype-badge">Logic</div><div class="ntype-icon">🔀</div><div class="ntype-name">IF / Switch</div><p>Branches your workflow based on JSON values — like an if/else but visual.</p></div>
+        <div class="ntype-card ai-type"><div class="ntype-badge">AI</div><div class="ntype-icon">🤖</div><div class="ntype-name">OpenAI / LLM</div><p>Send prompts with context from previous nodes. Get structured JSON responses back.</p></div>
+        <div class="ntype-card output"><div class="ntype-badge">Output</div><div class="ntype-icon">📤</div><div class="ntype-name">Slack / Email / DB</div><p>Push results to downstream services. Chain multiple outputs for multi-channel delivery.</p></div>
+        <div class="ntype-card respond"><div class="ntype-badge">Response</div><div class="ntype-icon">↩️</div><div class="ntype-name">Respond to Webhook</div><p>Sends an HTTP response back to the caller with status codes and JSON body.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MODULE 4: WEBHOOKS & APIS ─────────────────────────── -->
+<section class="section section-alt" id="webhook">
+  <div class="container">
+    <div class="section-tag">Module 4</div>
+    <h2 class="section-title">How APIs &amp; Webhooks Power Real-Time Actions</h2>
+    <p class="section-desc">
+      Webhooks are the entry points for real-time automation. Understanding polling vs. webhooks
+      — and how APIs return structured data — is fundamental to building with n8n.
+    </p>
+
+    <div class="webhook-comparison">
+      <div class="wh-card poll">
+        <div class="wh-header"><span class="wh-icon">⏰</span><h3>Polling (Old Way)</h3></div>
+        <div class="wh-diagram">
+          <div class="wh-step">App asks: "Any new data?"</div>
+          <div class="wh-arrow-down">↓ every 60s</div>
+          <div class="wh-step dim">Server: "Nothing yet."</div>
+          <div class="wh-arrow-down dim">↓ every 60s</div>
+          <div class="wh-step dim">Server: "Nothing yet."</div>
+          <div class="wh-arrow-down">↓ finally...</div>
+          <div class="wh-step highlight-step">Server: "Here's the data!"</div>
+        </div>
+        <div class="wh-verdict bad">❌ Slow · Wasteful · Delayed up to 60s</div>
+      </div>
+
+      <div class="wh-vs">vs</div>
+
+      <div class="wh-card webhook-card">
+        <div class="wh-header"><span class="wh-icon">⚡</span><h3>Webhook (n8n Way)</h3></div>
+        <div class="wh-diagram">
+          <div class="wh-step">n8n listens at URL</div>
+          <div class="wh-step event-step">← Event fires (form submitted!)</div>
+          <div class="wh-step highlight-step">Webhook triggers instantly!</div>
+          <div class="wh-arrow-down">↓ &lt;50ms</div>
+          <div class="wh-step success-step">Workflow starts immediately</div>
+          <div class="wh-arrow-down">↓ ~2s total</div>
+          <div class="wh-step success-step">Result delivered ✅</div>
+        </div>
+        <div class="wh-verdict good">✅ Instant · Efficient · Real-time</div>
+      </div>
+    </div>
+
+    <div class="api-anatomy">
+      <h3>How n8n Calls an External API</h3>
+      <div class="api-flow">
+        <div class="api-step">
+          <div class="api-num">1</div>
+          <div class="api-body">
+            <strong>n8n HTTP Request Node</strong>
+            <div class="code-block small-code">
+              <pre class="code-content"><span class="code-key">Method:</span>  <span class="code-str">POST</span>
+<span class="code-key">URL:</span>     <span class="code-str">https://api.openai.com/v1/chat/completions</span>
+<span class="code-key">Auth:</span>    <span class="code-str">Bearer {{ $env.OPENAI_KEY }}</span>
+<span class="code-key">Body:</span>
+  <span class="code-brace">{</span> <span class="code-key">"model"</span>: <span class="code-str">"gpt-4o"</span>,
+    <span class="code-key">"messages"</span>: <span class="code-arr">[{"role":"user",
+      "content":"Classify: {{ $json.message }}"}]</span>
+  <span class="code-brace">}</span></pre>
+            </div>
+          </div>
+        </div>
+        <div class="api-arrow">→</div>
+        <div class="api-step">
+          <div class="api-num">2</div>
+          <div class="api-body">
+            <strong>API Response (JSON)</strong>
+            <div class="code-block small-code">
+              <pre class="code-content"><span class="code-brace">{</span>
+  <span class="code-key">"choices"</span>: <span class="code-arr">[{
+    "message": {
+      "content": "{\"category\":\"billing\",
+        \"priority\":\"high\"}"
+    }
+  }]</span>
+<span class="code-brace">}</span></pre>
+            </div>
+          </div>
+        </div>
+        <div class="api-arrow">→</div>
+        <div class="api-step">
+          <div class="api-num">3</div>
+          <div class="api-body">
+            <strong>n8n JSON Parse &amp; Route</strong>
+            <div class="code-block small-code">
+              <pre class="code-content"><span class="code-comment">// Extract parsed AI output</span>
+<span class="code-key">category</span> = <span class="code-str">"billing"</span>
+<span class="code-key">priority</span> = <span class="code-str">"high"</span>
+<span class="code-comment">// Switch node routes next!</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MODULE 5: BUILD THE AGENT ────────────────────────── -->
+<section class="section" id="build">
+  <div class="container">
+    <div class="section-tag">Module 5 — Core Assignment</div>
+    <h2 class="section-title">Build: AI Support Triage Agent</h2>
+    <p class="section-desc">
+      Your mission: build an n8n workflow that acts as an intelligent support triage agent.
+      It receives a customer message, classifies it with AI, and routes it to the right channel.
+    </p>
+
+    <div class="agent-spec">
+      <div class="spec-header">
+        <span class="spec-icon">🎯</span>
+        <div><h3>Agent Specification</h3><p>What your completed workflow must accomplish</p></div>
+      </div>
+      <div class="spec-steps">
+        <div class="spec-step"><div class="sstep-num">1</div><div class="sstep-icon">📡</div><div class="sstep-body"><h4>Receive Webhook</h4><p>A <strong>Webhook Trigger node</strong> listens for incoming POST requests with customer details and their support message in JSON.</p></div></div>
+        <div class="spec-connector"></div>
+        <div class="spec-step"><div class="sstep-num">2</div><div class="sstep-icon">🧩</div><div class="sstep-body"><h4>Extract &amp; Validate JSON</h4><p>A <strong>Set node or Code node</strong> extracts required fields (<code>name</code>, <code>email</code>, <code>message</code>) and validates they are present.</p></div></div>
+        <div class="spec-connector"></div>
+        <div class="spec-step"><div class="sstep-num">3</div><div class="sstep-icon">🤖</div><div class="sstep-body"><h4>Call AI API</h4><p>An <strong>OpenAI node</strong> sends the message with a structured prompt to extract: <code>category</code>, <code>priority</code>, <code>sentiment</code>, and <code>auto_reply</code>.</p></div></div>
+        <div class="spec-connector"></div>
+        <div class="spec-step"><div class="sstep-num">4</div><div class="sstep-icon">🔀</div><div class="sstep-body"><h4>Route by Priority</h4><p>A <strong>Switch node</strong> reads AI output and branches: <code>high</code> → Slack alert, <code>medium</code> → Email ticket, <code>low</code> → Database log only.</p></div></div>
+        <div class="spec-connector"></div>
+        <div class="spec-step"><div class="sstep-num">5</div><div class="sstep-icon">📤</div><div class="sstep-body"><h4>Deliver Response</h4><p>A <strong>Respond to Webhook node</strong> returns a JSON response with ticket ID, auto-reply, and priority — closing the real-time loop.</p></div></div>
+      </div>
+    </div>
+
+    <!-- LIVE SIMULATION -->
+    <div class="simulation-box">
+      <h3 class="sim-title">🎬 Workflow Simulation</h3>
+      <p class="sim-subtitle">Simulate a support request running through your n8n triage agent</p>
+
+      <div class="sim-input-area">
+        <h4>Choose a Scenario</h4>
+        <div class="sim-presets">
+          <button class="preset-btn active" data-preset="billing">💳 Billing Issue</button>
+          <button class="preset-btn" data-preset="technical">🔧 Technical Bug</button>
+          <button class="preset-btn" data-preset="general">💬 General Inquiry</button>
+          <button class="preset-btn" data-preset="outage">🚨 Service Outage</button>
+        </div>
+        <textarea class="sim-json-input" id="simInput" rows="8" readonly></textarea>
+        <button class="btn btn-primary btn-full" id="runSimBtn">⚡ Run Triage Agent</button>
+      </div>
+
+      <div class="sim-pipeline" id="simPipeline">
+        <div class="sim-node" id="sn-webhook"><div class="sn-icon">📡</div><div class="sn-label">Webhook</div><div class="sn-status" id="sns-webhook">waiting</div></div>
+        <div class="sim-wire" id="sw-1"></div>
+        <div class="sim-node" id="sn-extract"><div class="sn-icon">🧩</div><div class="sn-label">Extract</div><div class="sn-status" id="sns-extract">waiting</div></div>
+        <div class="sim-wire" id="sw-2"></div>
+        <div class="sim-node" id="sn-ai"><div class="sn-icon">🤖</div><div class="sn-label">AI Node</div><div class="sn-status" id="sns-ai">waiting</div></div>
+        <div class="sim-wire" id="sw-3"></div>
+        <div class="sim-node" id="sn-route"><div class="sn-icon">🔀</div><div class="sn-label">Router</div><div class="sn-status" id="sns-route">waiting</div></div>
+        <div class="sim-wire" id="sw-4"></div>
+        <div class="sim-node" id="sn-output"><div class="sn-icon">📤</div><div class="sn-label">Output</div><div class="sn-status" id="sns-output">waiting</div></div>
+      </div>
+
+      <div class="sim-log" id="simLog">
+        <div class="slog-entry slog-system">System ready. Press "Run Triage Agent" to begin.</div>
+      </div>
+
+      <div class="sim-result" id="simResult" style="display:none;">
+        <div class="result-header">✅ Webhook Response Returned to Caller</div>
+        <div class="result-body" id="simResultBody"></div>
+      </div>
+    </div>
+
+    <!-- PROMPT TEMPLATE -->
+    <div class="prompt-card">
+      <h3>📋 Suggested AI System Prompt Template</h3>
+      <p>Use this as your system prompt in the OpenAI node:</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+          <span class="code-filename">system_prompt.txt</span>
+        </div>
+        <pre class="code-content"><span class="code-comment">You are a customer support triage AI. Analyze the customer message
+and return ONLY valid JSON with these fields:</span>
+
+<span class="code-brace">{</span>
+  <span class="code-key">"category"</span>:         <span class="code-str">"billing | technical | general | account | outage"</span>,
+  <span class="code-key">"priority"</span>:         <span class="code-str">"high | medium | low"</span>,
+  <span class="code-key">"sentiment"</span>:        <span class="code-str">"positive | neutral | frustrated | angry"</span>,
+  <span class="code-key">"summary"</span>:          <span class="code-str">"one-sentence summary of the issue"</span>,
+  <span class="code-key">"suggested_action"</span>: <span class="code-str">"what the support team should do"</span>,
+  <span class="code-key">"auto_reply"</span>:       <span class="code-str">"a friendly, empathetic reply to send to the customer"</span>
+<span class="code-brace">}</span>
+
+<span class="code-comment">Rules: high = payment failure, outage, data loss, account locked.
+medium = feature bugs, slow performance. low = how-to, feature requests.</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MODULE 6: EXERCISES ───────────────────────────────── -->
+<section class="section section-alt" id="exercise">
+  <div class="container">
+    <div class="section-tag">Module 6 — Exercises</div>
+    <h2 class="section-title">Knowledge Check &amp; Design Exercises</h2>
+    <p class="section-desc">
+      Complete these tasks to demonstrate your understanding of n8n, automation architecture,
+      and AI agent workflow design before submitting your project.
+    </p>
+
+    <div class="exercise-steps">
+
+      <div class="exercise-task" id="task1">
+        <div class="task-header">
+          <div class="task-num">Task 1</div>
+          <h3>Design Your Workflow Architecture</h3>
+          <div class="task-difficulty easy">Beginner</div>
+        </div>
+        <div class="task-body">
+          <p>Plan your n8n triage agent. Describe each stage of your workflow:</p>
+          <div class="task-form">
+            <div class="task-field"><label>Trigger Node — How does the workflow start?</label><input type="text" id="t1-trigger" placeholder="e.g., Webhook node listens at POST /support-triage for incoming JSON" /></div>
+            <div class="task-field"><label>AI Node — What model and what does your prompt extract?</label><input type="text" id="t1-ai" placeholder="e.g., OpenAI GPT-4o extracts category, priority, sentiment, auto_reply" /></div>
+            <div class="task-field"><label>Routing Logic — How do you handle high vs. medium vs. low priority?</label><input type="text" id="t1-route" placeholder="e.g., Switch node: high→Slack #urgent, medium→Email ticket, low→DB log" /></div>
+            <div class="task-field"><label>Output Channels — What services receive the result?</label><input type="text" id="t1-output" placeholder="e.g., Slack, Email via Gmail, PostgreSQL, Respond to Webhook node" /></div>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="validateTask1()">Submit Design →</button>
+        <div class="task-feedback" id="tf1"></div>
+      </div>
+
+      <div class="exercise-task" id="task2">
+        <div class="task-header">
+          <div class="task-num">Task 2</div>
+          <h3>Write the Webhook Payload JSON</h3>
+          <div class="task-difficulty medium">Intermediate</div>
+        </div>
+        <div class="task-body">
+          <p>Write the JSON body sent to your n8n webhook. Must include: <code>customer_id</code>, <code>name</code>, <code>email</code>, <code>message</code>, and <code>channel</code>.</p>
+          <div class="task-form">
+            <textarea id="t2-json" rows="12" placeholder='{
+  "customer_id": "...",
+  "name": "...",
+  "email": "...",
+  "message": "...",
+  "channel": "..."
+}'></textarea>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="validateTask2()">Validate JSON →</button>
+        <div class="task-feedback" id="tf2"></div>
+      </div>
+
+      <div class="exercise-task" id="task3">
+        <div class="task-header">
+          <div class="task-num">Task 3</div>
+          <h3>n8n Concepts Quiz</h3>
+          <div class="task-difficulty medium">Intermediate</div>
+        </div>
+        <div class="task-body">
+          <div class="quiz-questions">
+            <div class="quiz-q" id="qq1">
+              <p><strong>Q1:</strong> What does the "Respond to Webhook" node do in n8n?</p>
+              <div class="quiz-options">
+                <label class="qopt"><input type="radio" name="q1" value="a" /> Triggers the workflow from an external event</label>
+                <label class="qopt"><input type="radio" name="q1" value="b" /> Sends an HTTP response back to the original webhook caller</label>
+                <label class="qopt"><input type="radio" name="q1" value="c" /> Forwards data to a database</label>
+                <label class="qopt"><input type="radio" name="q1" value="d" /> Retries failed API calls automatically</label>
+              </div>
+            </div>
+            <div class="quiz-q" id="qq2">
+              <p><strong>Q2:</strong> In n8n, how does data pass from one node to the next?</p>
+              <div class="quiz-options">
+                <label class="qopt"><input type="radio" name="q2" value="a" /> Via a shared global variable</label>
+                <label class="qopt"><input type="radio" name="q2" value="b" /> Through a message queue</label>
+                <label class="qopt"><input type="radio" name="q2" value="c" /> As structured JSON items through connected wires</label>
+                <label class="qopt"><input type="radio" name="q2" value="d" /> Via environment variables</label>
+              </div>
+            </div>
+            <div class="quiz-q" id="qq3">
+              <p><strong>Q3:</strong> Which node should you use to branch execution based on a JSON field value?</p>
+              <div class="quiz-options">
+                <label class="qopt"><input type="radio" name="q3" value="a" /> HTTP Request node</label>
+                <label class="qopt"><input type="radio" name="q3" value="b" /> Switch node</label>
+                <label class="qopt"><input type="radio" name="q3" value="c" /> Merge node</label>
+                <label class="qopt"><input type="radio" name="q3" value="d" /> Schedule Trigger node</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="validateTask3()">Check Answers →</button>
+        <div class="task-feedback" id="tf3"></div>
+      </div>
+
+      <div class="exercise-task" id="task4">
+        <div class="task-header">
+          <div class="task-num">Task 4</div>
+          <h3>Reflection Questions</h3>
+          <div class="task-difficulty medium">Intermediate</div>
+        </div>
+        <div class="task-body">
+          <div class="reflection-questions">
+            <div class="rq"><p><strong>Q1:</strong> Why is a Webhook trigger better than polling for a real-time support triage system?</p><textarea id="rq1" rows="3" placeholder="Your answer..."></textarea></div>
+            <div class="rq"><p><strong>Q2:</strong> What would happen if the AI API call fails? How would you make your workflow resilient?</p><textarea id="rq2" rows="3" placeholder="Your answer..."></textarea></div>
+            <div class="rq"><p><strong>Q3:</strong> Describe one extension to the support triage agent — what new nodes would you add and why?</p><textarea id="rq3" rows="3" placeholder="Your answer..."></textarea></div>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="submitReflections()">Submit Reflections →</button>
+        <div class="task-feedback" id="tf4"></div>
+      </div>
+
+    </div>
+
+    <div class="scorecard" id="scorecard" style="display:none;">
+      <h3>🏆 Pre-Submission Check Complete!</h3>
+      <div class="score-display" id="scoreDisplay"></div>
+      <p class="score-message" id="scoreMessage"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MODULE 7: SUBMISSION ──────────────────────────────── -->
+<section class="section" id="submit">
+  <div class="container">
+    <div class="section-tag">Module 7 — Submit Your Work</div>
+    <h2 class="section-title">Submit Your n8n Agent</h2>
+    <p class="section-desc">
+      Share your completed workflow URL, GitHub repository, or exported n8n JSON.
+      Your submission must demonstrate a working triage agent — or your own creative variation.
+    </p>
+
+    <div class="submit-grid">
+      <div class="submit-options">
+        <h3>📦 What to Submit</h3>
+        <div class="submit-option"><div class="sopt-icon">🔗</div><div class="sopt-body"><h4>n8n Cloud Share URL</h4><p>Export your workflow from n8n Cloud and share the public URL. Ensure it is set to "Public".</p></div></div>
+        <div class="submit-option"><div class="sopt-icon">📁</div><div class="sopt-body"><h4>GitHub Repository</h4><p>Push your <code>workflow.json</code>, a <code>README.md</code> documenting each node, and a screenshot or recording.</p></div></div>
+        <div class="submit-option"><div class="sopt-icon">📄</div><div class="sopt-body"><h4>Exported Workflow JSON</h4><p>Download the <code>.json</code> from n8n (Menu → Download) and include documentation of your design decisions.</p></div></div>
+
+        <div class="rubric-card">
+          <h4>📊 Grading Rubric</h4>
+          <div class="rubric-items">
+            <div class="rubric-item"><span class="rubric-label">Webhook Trigger Set Up Correctly</span><span class="rubric-pts">20 pts</span></div>
+            <div class="rubric-item"><span class="rubric-label">JSON Extraction &amp; Validation</span><span class="rubric-pts">15 pts</span></div>
+            <div class="rubric-item"><span class="rubric-label">AI API Call with Structured Prompt</span><span class="rubric-pts">25 pts</span></div>
+            <div class="rubric-item"><span class="rubric-label">Routing Logic (Switch/IF Node)</span><span class="rubric-pts">20 pts</span></div>
+            <div class="rubric-item"><span class="rubric-label">Output Delivery (≥2 channels)</span><span class="rubric-pts">10 pts</span></div>
+            <div class="rubric-item"><span class="rubric-label">Documentation &amp; README</span><span class="rubric-pts">10 pts</span></div>
+          </div>
+          <div class="rubric-total">Total: 100 pts</div>
+        </div>
+      </div>
+
+      <div class="submission-form">
+        <h3>🚀 Submit Your Project</h3>
+        <div class="form-field"><label>Your Full Name</label><input type="text" id="sub-name" placeholder="e.g., Sarah Chen" /></div>
+        <div class="form-field"><label>Workflow / Repository URL</label><input type="url" id="sub-url" placeholder="https://github.com/yourname/n8n-triage-agent" /></div>
+        <div class="form-field">
+          <label>Workflow Type</label>
+          <select id="sub-type">
+            <option value="">Select what you built...</option>
+            <option value="triage">Support Triage Agent (Assignment)</option>
+            <option value="custom">Custom AI Agent (My Own Idea)</option>
+            <option value="extended">Extended Triage + Extra Features</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Brief Description (2-3 sentences)</label><textarea id="sub-desc" rows="4" placeholder="My agent receives a customer support message via webhook, uses OpenAI to classify the issue..."></textarea></div>
+        <div class="form-field"><label>Challenges Faced (Optional)</label><textarea id="sub-challenges" rows="3" placeholder="e.g., Getting the AI to return structured JSON reliably required..."></textarea></div>
+        <button class="btn btn-primary btn-full" id="submitBtn" onclick="handleSubmit()">🚀 Submit Assignment</button>
+        <div class="submit-feedback" id="submitFeedback"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <div class="footer-logo">⚡ n8nAutomation</div>
+        <p class="footer-desc">Interactive assignment — Build real AI agent workflows with n8n.</p>
+      </div>
+      <div class="footer-links">
+        <span>Concepts Covered:</span>
+        <span class="footer-tag">n8n Workflows</span>
+        <span class="footer-tag">Webhooks</span>
+        <span class="footer-tag">JSON Data Flow</span>
+        <span class="footer-tag">AI APIs</span>
+        <span class="footer-tag">Routing Logic</span>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>Built for educational purposes · AI &amp; Automation Engineering</span></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
